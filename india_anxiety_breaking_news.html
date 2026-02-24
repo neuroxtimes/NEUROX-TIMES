@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The NeuroX Time — India's Silent Anxiety Crisis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f0e8;
+    --red: #c0001d;
+    --gold: #b8860b;
+    --muted: #5a5246;
+    --rule: #2a2520;
+    --accent-bg: #1a0a05;
+    --ticker-bg: #c0001d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* TICKER */
+  .ticker-wrapper {
+    background: var(--ticker-bg);
+    color: #fff;
+    overflow: hidden;
+    padding: 8px 0;
+    border-bottom: 3px solid var(--rule);
+  }
+  .ticker-label {
+    display: inline-block;
+    background: #fff;
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 2px 12px;
+    margin-right: 16px;
+    vertical-align: middle;
+  }
+  .ticker-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 40s linear infinite;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    vertical-align: middle;
+  }
+  .ticker-track span { margin-right: 60px; }
+  .ticker-track span::before { content: '● '; }
+  @keyframes ticker { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
+
+  /* MASTHEAD */
+  .masthead {
+    text-align: center;
+    padding: 28px 20px 16px;
+    border-bottom: 4px double var(--rule);
+    position: relative;
+    animation: fadeDown 0.8s ease both;
+  }
+  .masthead-dateline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .masthead-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+  .masthead-title span { color: var(--red); }
+  .masthead-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  /* BREAKING BANNER */
+  .breaking-banner {
+    background: var(--accent-bg);
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    letter-spacing: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{ opacity:1 } 50%{ opacity:0.8 } }
+
+  /* LAYOUT */
+  .newspaper-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    display: grid;
+    grid-template-columns: 1fr 2px 1.4fr 2px 1fr;
+    gap: 0;
+    animation: fadeUp 0.9s ease 0.3s both;
+  }
+  .col-divider { background: var(--rule); }
+
+  .col { padding: 0 24px; }
+  .col:first-child { padding-left: 0; }
+  .col:last-child { padding-right: 0; }
+
+  /* HEADLINE SECTION */
+  .main-headline-block {
+    border-bottom: 3px solid var(--rule);
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: block;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .byline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.78;
+    color: #2a2520;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+  p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* PULLQUOTES */
+  .pullquote {
+    border-left: 5px solid var(--red);
+    border-right: 5px solid var(--red);
+    margin: 24px 0;
+    padding: 16px 20px;
+    background: rgba(192,0,29,0.04);
+  }
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+  }
+  .pullquote-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* STAT BOXES */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .stat-box {
+    background: var(--ink);
+    color: #fff;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .stat-box:hover { transform: translateY(-3px); }
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+  }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-top: 5px;
+    display: block;
+    line-height: 1.4;
+  }
+
+  /* CITY REPORT CARDS */
+  .city-card {
+    border: 1px solid #d0c8bc;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fff;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .city-card:hover { box-shadow: 4px 4px 0 var(--ink); }
+  .city-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .city-name::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .city-card p { font-size: 13px; line-height: 1.6; margin: 0; color: #444; }
+  .city-card .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    background: var(--red);
+    color: #fff;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* TIMELINE / SIDEBAR */
+  .timeline { list-style: none; padding: 0; }
+  .timeline li {
+    border-left: 2px solid var(--rule);
+    padding: 0 0 20px 18px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #333;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline .year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* INFOGRAPHIC BAR CHART */
+  .bar-chart { margin: 20px 0; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    min-width: 70px;
+    text-align: right;
+    color: var(--muted);
+  }
+  .bar-track {
+    flex: 1;
+    height: 22px;
+    background: #e8e2d8;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+    transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: growBar 1.5s ease both;
+    animation-delay: var(--delay);
+  }
+  .bar-fill.red { background: var(--red); }
+  .bar-fill.gold { background: var(--gold); }
+  .bar-fill span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  @keyframes growBar { from { width: 0 !important; } }
+
+  /* BLOCKQUOTE EXPERT */
+  .expert-quote {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 22px 24px;
+    margin: 24px 0;
+    border-left: 6px solid var(--gold);
+  }
+  .expert-quote p {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #e8e2d8;
+    margin: 0 0 10px;
+  }
+  .expert-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ALERT BANNER */
+  .alert-strip {
+    background: var(--red);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .alert-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .alert-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+  .alert-text strong {
+    font-size: 13px;
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 28px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-top: 4px solid var(--gold);
+  }
+  footer a { color: var(--gold); }
+
+  /* SECTION RULE */
+  .section-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 24px 0;
+  }
+  .section-rule.thick {
+    border-top: 3px solid var(--rule);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .newspaper-grid {
+      grid-template-columns: 1fr;
+    }
+    .col-divider { display: none; }
+    .col { padding: 0; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrapper">
+  <span class="ticker-label">LIVE</span>
+  <span class="ticker-track">
+    <span>197 Million Indians affected by mental disorders</span>
+    <span>Delhi-NCR: 13.5% of residents face common mental disorders</span>
+    <span>64% of young professionals aged 21–30 report high stress</span>
+    <span>₹1.1 Lakh Crore lost annually to poor mental health at work</span>
+    <span>71.2% of Delhi residents report psychological distress from pollution</span>
+    <span>Only 10–15% of those who need mental health care receive it</span>
+    <span>Anxiety ranked most common mental illness in India, affecting 40 million adults</span>
+  </span>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-dateline">Wednesday, February 25, 2026 &nbsp;|&nbsp; Special Mental Health Edition &nbsp;|&nbsp; India Desk</div>
+  <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 10px; letter-spacing: 1.5px;">
+    <a href="https://www.instagram.com/neurox.institute" target="_blank" style="color: var(--gold); text-decoration: none; margin-right: 18px;">📸 @neurox.institute</a>
+    <a href="https://www.youtube.com/@neurox.institute" target="_blank" style="color: var(--gold); text-decoration: none;">▶ youtube.com/@neurox.institute</a>
+  </div>
+  <div class="masthead-title">THE <span>NEUROX</span> TIME</div>
+  <div class="masthead-sub">By The NeuroX Time &nbsp;·&nbsp; Investigative Mental Health Journalism &nbsp;·&nbsp; India Edition</div>
+</header>
+
+<!-- BREAKING BANNER -->
+<div class="breaking-banner">
+  ⚠ &nbsp; BREAKING &nbsp; ⚠ &nbsp; INDIA'S SILENT ANXIETY EPIDEMIC &nbsp; ⚠ &nbsp; 197 MILLION NEED CARE — 85% GO UNTREATED &nbsp; ⚠
+</div>
+
+<!-- MAIN CONTENT GRID -->
+<main class="newspaper-grid">
+
+  <!-- COLUMN 1: LEAD STORY -->
+  <div class="col">
+    <div class="main-headline-block fade-in">
+      <span class="kicker">Exclusive Investigation</span>
+      <h2>The Nation That Cannot Breathe: India's Anxiety Time Bomb</h2>
+      <div class="byline">By The NeuroX Time Desk &nbsp;|&nbsp; Updated: Feb 25, 2026 &nbsp;|&nbsp; 9 min read</div>
+      <p>From the smog-choked streets of Delhi to the neon-lit boardrooms of Bengaluru, <strong>an invisible epidemic is silently consuming India's psychological fabric.</strong> New data from across multiple institutions paints a chilling picture: India is facing one of the most acute, under-acknowledged mental health crises in its modern history — and anxiety is at its epicentre.</p>
+      <p>According to the Global Burden of Disease study, <strong>nearly 197 million Indians — one in every seven citizens</strong> — live with some form of mental disorder. Depression and anxiety alone affect more than 90 million people. Yet for most, professional support remains not just difficult to access, but entirely out of reach.</p>
+
+      <div class="pullquote">
+        <p>"Our urban environments are creating environmental overloads — more like triggers. The city is not built for your mind."</p>
+        <span class="pullquote-source">— Prachi Sharma, Neuroscience & Architecture Researcher, Delhi</span>
+      </div>
+
+      <p>The crisis is especially acute in India's metros. While 5.1% of urban Indians broadly face common mental disorders, in <strong>Delhi-NCR that figure leaps to 13.5%</strong> — nearly double the 6.9% seen in rural areas, according to the National Mental Health Survey (2015–16). A 2014 Journal of Public Health study found that urban Indians face a <strong>20% higher risk of anxiety</strong> than their rural counterparts.</p>
+      <p>The causes? Researchers point to a toxic cocktail: social fragmentation, environmental overload, the relentless pace of digitisation, eroding community ties, and air so thick it presses down on the spirit as much as the lungs.</p>
+    </div>
+
+    <!-- CRISIS TIMELINE -->
+    <h3>How We Got Here</h3>
+    <ul class="timeline fade-in">
+      <li><span class="year">2015–16</span> NIMHANS National Mental Health Survey reveals 150 million Indians need care — only 10–15% receive it.</li>
+      <li><span class="year">2017</span> Mental Healthcare Act passed, promising rights-based mental health care. Implementation remains fractured.</li>
+      <li><span class="year">2020–21</span> COVID-19 triggers a 25% surge in anxiety and depression globally. India's youth hardest hit.</li>
+      <li><span class="year">2024</span> Indian Psychiatric Society finds 40% of teenagers report stress and anxiety as their primary health concern.</li>
+      <li><span class="year">2025</span> Business Standard reports 197 million Indians need mental health support. 85–90% receive none.</li>
+      <li><span class="year">2026</span> India ranked 118th out of 147 countries in the World Happiness Report — the lowest in decades.</li>
+    </ul>
+  </div>
+
+  <div class="col-divider"></div>
+
+  <!-- COLUMN 2: CENTRE SPREAD -->
+  <div class="col fade-in">
+    <span class="kicker">City By City</span>
+    <h1>A Nation On Edge: Delhi, Mumbai, Bengaluru & Beyond</h1>
+    <div class="byline">Ground Reports &nbsp;|&nbsp; Major Metro Desks</div>
+
+    <!-- CITY CARDS -->
+    <div class="city-card">
+      <div class="city-name">DELHI — NCR</div>
+      <p>The capital is ground zero. With toxic air registering AQI levels above 400 in winter months, a new dimension of psychological suffering has emerged. A November 2025 survey of 4,000 Delhi-NCR residents found that <strong>71.2% report psychological distress</strong> — including chronic stress, anxiety, and fatigue — linked directly to prolonged exposure to toxic air. Shockingly, <strong>79.8% are now considering leaving the city</strong>, citing mental well-being as the second biggest reason after physical health.</p>
+      <span class="tag">Alert: Crisis Level</span>
+    </div>
+
+    <div class="city-card">
+      <div class="city-name">MUMBAI</div>
+      <p>In September 2025, a landmark seminar at TISS (Tata Institute of Social Sciences) revealed that <strong>nearly two-thirds of Mumbai's corporate employees report burnout</strong>, while 42% describe themselves as entirely "stress-driven." The rapid spread of Generative AI across industries is intensifying pressure: workers are expected to monitor automated systems without additional support — a new form of anxiety researchers are calling "AI-pressure syndrome."</p>
+      <span class="tag">Corporate Crisis</span>
+    </div>
+
+    <div class="city-card">
+      <div class="city-name">BENGALURU</div>
+      <p>India's IT capital is reeling. In Bengaluru's industrial corridors, studies show <strong>anxiety affecting between 7% and 57% of workers</strong>. A Deloitte survey of 3,995 respondents found that more than 80% report at least one adverse mental health symptom — with anxiety ranking second only to depression. The city's startup culture, marked by relentless performance pressure, is driving what mental health practitioners are calling a "quiet collapse."</p>
+      <span class="tag">Burnout Hub</span>
+    </div>
+
+    <div class="city-card">
+      <div class="city-name">ACROSS 8 MAJOR CITIES</div>
+      <p>A 2025 cross-sectional study surveying 1,628 students across eight Indian metro cities found that <strong>69.9% exhibit moderate to high levels of anxiety</strong>, while 70.3% register high overall distress. Female students report significantly higher distress than males. Of all participants, only a tiny fraction had ever accessed professional mental health support — the stigma wall remains almost impenetrable.</p>
+      <span class="tag">Youth Emergency</span>
+    </div>
+
+    <!-- INFOGRAPHIC -->
+    <hr class="section-rule thick">
+    <h3>Anxiety Prevalence — Key Numbers</h3>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Delhi-NCR</div>
+        <div class="bar-track"><div class="bar-fill red" style="width:67%; --delay:0.1s"><span>13.5%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Urban India</div>
+        <div class="bar-track"><div class="bar-fill" style="width:51%; --delay:0.2s"><span>5.1%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Rural India</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:34%; --delay:0.3s"><span>3.4%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Young Pros</div>
+        <div class="bar-track"><div class="bar-fill red" style="width:90%; --delay:0.4s"><span>64% high stress</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Students</div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%; --delay:0.5s"><span>69.9% anxious</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Untreated</div>
+        <div class="bar-track"><div class="bar-fill red" style="width:90%; --delay:0.6s"><span>85–90%</span></div></div>
+      </div>
+    </div>
+
+    <div class="expert-quote fade-in">
+      <p>"Organisations must implement comprehensive strategies that go beyond DEI workshops. Nearly 72% of women in the workforce report high stress — the system is failing them."</p>
+      <span class="expert-name">— Dr. Gopinath, YourDOST Wellness Platform</span>
+    </div>
+
+    <div class="alert-strip fade-in">
+      <div class="alert-icon">📞</div>
+      <div class="alert-text">
+        <strong>Government Helplines</strong>
+        Tele-MANAS (Govt. of India): 14416 &nbsp;·&nbsp; NIMHANS: 080-46110007 &nbsp;·&nbsp; iCall (TISS): 9152987821
+      </div>
+    </div>
+  </div>
+
+  <div class="col-divider"></div>
+
+  <!-- COLUMN 3: ANALYSIS & DATA -->
+  <div class="col">
+    <span class="kicker">Deep Dive</span>
+    <h2>The Cost of Silence: ₹1.1 Lakh Crore Lost Every Year</h2>
+    <div class="byline">Economic & Policy Desk</div>
+    <p>The silence around mental health is not free. It carries a staggering economic price tag. According to a Deloitte "Mental Health and Well-being in the Workplace" survey, <strong>poor mental health among employees costs Indian employers an estimated ₹1.1 lakh crore</strong> (approx. $14 billion) per year — a figure larger than the GDP of several Indian states.</p>
+    <p>Of this, presenteeism — employees who show up physically but are mentally absent — accounts for roughly <strong>₹51,000 crore alone</strong>. A report by HCL Healthcare found that <strong>84% of corporate employees report low mood or depressive thoughts</strong>, while 59% show signs of moderate to severe anxiety.</p>
+
+    <!-- STAT GRID -->
+    <div class="stat-grid fade-in">
+      <div class="stat-box">
+        <span class="stat-number">197M</span>
+        <span class="stat-label">Indians with mental disorders</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">90M+</span>
+        <span class="stat-label">Anxiety & depression cases</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">₹1.1L Cr</span>
+        <span class="stat-label">Annual economic loss</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">85%</span>
+        <span class="stat-label">Receive no treatment</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">118th</span>
+        <span class="stat-label">World Happiness rank 2025</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">40M</span>
+        <span class="stat-label">Adults with anxiety disorders</span>
+      </div>
+    </div>
+
+    <hr class="section-rule">
+
+    <h3>The Youth Emergency</h3>
+    <p>Suicide is now the <strong>No. 1 cause of death</strong> among Indians aged 15–29. The Indian Psychiatric Society's 2024 study found that 40% of India's teenagers report stress and anxiety as their main health concern — yet most schools still lack trained counsellors, and mental health remains absent from mainstream school curricula.</p>
+    <p>The post-pandemic fallout has been catastrophic for young urban Indians. <strong>Social media exposure, academic hyper-competition, and the collapse of in-person community</strong> have fused into a mental health emergency that the system is wholly unprepared to address.</p>
+
+    <div class="pullquote">
+      <p>"Every day over 10,000 free consultations revealed one truth: anxiety is not a Gen Z phase. It is the quiet thread running through half of all Indian lives."</p>
+      <span class="pullquote-source">— Manoshala Mental Health Platform, 2025 Report</span>
+    </div>
+
+    <h3>What Needs to Change</h3>
+    <p><strong>Budget:</strong> For FY 2024–25, India's direct mental health funding stands at just ₹1,004 crore — a marginal rise from the previous year, and woefully inadequate for a nation with 197 million sufferers.</p>
+    <p><strong>Workforce:</strong> India has just 0.3 psychiatrists per 100,000 people — the WHO recommends 3. The treatment gap remains one of the worst in the world.</p>
+    <p><strong>Awareness:</strong> Nearly <strong>80% of respondents in national surveys had never heard of schizophrenia or bipolar disorder</strong>. Cultural beliefs, stigma, and faith-healer reliance all delay care. Psychoeducation must be embedded in school curricula, workplaces, and community health outreach.</p>
+    <p><strong>Digitisation:</strong> Platforms like Tele-MANAS, Wysa, Amaha, and iCall are expanding access — but WHO's own recognition of Tele-MANAS is a double-edged sword: it signals progress, yet only 1,242 video calls were handled by the system by October 2025. The scale gap is enormous.</p>
+
+    <div class="alert-strip fade-in" style="background: var(--ink);">
+      <div class="alert-icon">⚖️</div>
+      <div class="alert-text">
+        <strong>Policy Watch</strong>
+        Mental Healthcare Act 2017 remains poorly implemented in many states. District Mental Health Programme services continue to be fragmented and underfunded. Advocates are demanding emergency legislative action.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FULL WIDTH FOOTER CTA -->
+<div style="background: var(--accent-bg); padding: 48px 20px; text-align: center; border-top: 4px solid var(--gold);">
+  <div style="max-width: 700px; margin: 0 auto;">
+    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 5px; color: var(--gold); margin-bottom: 12px;">THE BOTTOM LINE</div>
+    <div style="font-family: 'Playfair Display', serif; font-size: clamp(22px, 4vw, 38px); font-weight: 900; color: #f5f0e8; line-height: 1.2; margin-bottom: 18px;">India's Mental Health Crisis Is Not a Future Problem. It Is Today's Emergency.</div>
+    <p style="color: #aaa; font-size: 14px; line-height: 1.8; font-family: 'Source Serif 4', serif; font-weight: 300;">With 197 million suffering and 85% receiving no care, this is the defining public health failure of our generation. The data screams what too many voices cannot say out loud: <strong style="color: #f5f0e8;">India is anxious, overwhelmed, and dangerously under-supported.</strong></p>
+    <div style="margin-top: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #666; letter-spacing: 2px;">GOVT. HELPLINES &nbsp;·&nbsp; Tele-MANAS: 14416 &nbsp;|&nbsp; NIMHANS: 080-46110007 &nbsp;|&nbsp; iCall (TISS): 9152987821</div>
+  </div>
+</div>
+
+<footer>
+  <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; letter-spacing: 2px; margin-bottom: 10px;">THE NEUROX TIME</div>
+  <div style="margin-bottom: 10px; font-size: 13px; letter-spacing: 1px;">
+    <a href="https://www.instagram.com/neurox.institute" target="_blank" style="color: var(--gold); text-decoration: none; margin-right: 24px;">📸 @neurox.institute</a>
+    <a href="https://www.youtube.com/@neurox.institute" target="_blank" style="color: var(--gold); text-decoration: none;">▶ youtube.com/@neurox.institute</a>
+  </div>
+  <div>© 2026 The NeuroX Time &nbsp;·&nbsp; Special Investigation &nbsp;·&nbsp; India Mental Health Desk</div>
+  <div style="margin-top: 8px; color: #666;">Sources: National Mental Health Survey (NIMHANS), Business Standard, Outlook India, AIIMS New Delhi, Manoshala, YourDOST, Deloitte, WHO, Tata Institute of Social Sciences, HCL Healthcare, Indian Psychiatric Society</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in effects
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
